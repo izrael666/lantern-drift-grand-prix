@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Drift Grand Prix — a festival kart racer</title>
+<meta name="description" content="Eight karts, three laps, lantern crates and soap slicks. An original static-file kart racer: keyboard and mouse, no downloads, no network.">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(120% 120% at 50% 0%, #3b2a63 0%, #1d1433 55%, #0e0a1e 100%);
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, sans-serif;
+  }
+  #game {
+    display: block;
+    touch-action: none;
+    border-radius: 10px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 210, 63, 0.25);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Lantern Drift Grand Prix: race eight karts over three laps. W A S D or arrow keys drive, Shift drifts, Space or mouse click uses your item, P pauses, M mutes."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
